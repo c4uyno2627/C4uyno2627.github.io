@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes sang{0%,100%{filter:drop-shadow(0 0 0 rgba(255,209,102,0))}50%{filter:drop-shadow(0 0 10px #FFD166) drop-shadow(0 0 4px #fff)}}
 .hoa.cho svg{opacity:.45}
 .goc{display:block;width:100%;max-width:420px;height:auto;margin:-26px auto 0;position:relative;z-index:0}
-.nguoi-lam-vuon{display:flex;justify-content:center;gap:14px;margin-top:-10px;position:relative;z-index:2}
+.nguoi-lam-vuon{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:-10px;position:relative;z-index:2}
 .co-btn{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 16px 8px 10px;box-shadow:var(--bong);font-weight:600}
 .co-btn .ico{font-size:24px}
 .ghi-chu-cong{text-align:center;font-size:13px;color:var(--chu-nhat);margin-top:14px}
@@ -255,7 +255,7 @@ a.nut{display:inline-block;text-decoration:none;margin-top:10px}
   <button class="nut-nhac nhac-cong" aria-label="Bật/tắt nhạc">🔇</button>
   <header class="dau-trang">
     <h1><span class="lop">Lớp C4</span><span class="cua">của chúng mình</span></h1>
-    <p id="soBan">Các bạn nhỏ và 2 cô giáo</p>
+    <p id="soBan">Các bạn nhỏ và 3 cô giáo</p>
     <p class="nho">Mẫu giáo bé, Mầm non Uy Nỗ, năm học 2026–2027</p>
   </header>
   <div id="bangZalo" class="bang-zalo an">📱 Trang đang mở trong Zalo. Bấm <b>⋯</b> ở góc trên → <b>Mở bằng trình duyệt</b> để lần sau không phải nhập lại.</div>
@@ -267,6 +267,7 @@ a.nut{display:inline-block;text-decoration:none;margin-top:10px}
   <div class="nguoi-lam-vuon">
     <button class="co-btn" data-co="thao"><span class="ico ico-co"></span>Cô Thảo</button>
     <button class="co-btn" data-co="thuy"><span class="ico ico-co"></span>Cô Thủy</button>
+    <button class="co-btn" data-co="hien"><span class="ico ico-co"></span>Cô Hiện</button>
   </div>
   <p class="ghi-chu-cong">Trang kỷ niệm do Hội Cha mẹ học sinh lớp C4 thực hiện</p>
 </section>
@@ -623,7 +624,7 @@ function moHop({tieuDe, moTa, hinh, nguoi}){
     soLanSai++;
     o.classList.remove('rung'); void o.offsetWidth; o.classList.add('rung');
     loi.textContent = soLanSai>=3 ? (nguoi.loai==='co' ? 'Mã của cô có trên tấm thiệp. Cô nhắn anh Hùng (Hội trưởng) nếu cần nhé.' : 'Vẫn chưa đúng. Bố mẹ nhắn anh Hùng (Hội trưởng) để kiểm tra lại ngày sinh của con nhé.')
-      : soLanSai>=2 ? (nguoi.loai==='co' ? 'Mã của cô có trên tấm thiệp nhé' : 'Nhập ngày và tháng sinh, ví dụ sinh 05/03 thì gõ 0503') : 'Chưa đúng rồi, thử lại nhé';
+      : soLanSai>=2 ? (nguoi.loai==='co' ? (L.co[nguoi.id].vaoLop ? 'Cô nhắn anh Hùng (Hội trưởng) để lấy mã nhé' : 'Mã của cô có trên tấm thiệp nhé') : 'Nhập ngày và tháng sinh, ví dụ sinh 05/03 thì gõ 0503') : 'Chưa đúng rồi, thử lại nhé';
     o.select();
   };
   phu.querySelector('.nut').onclick = thu;
@@ -646,7 +647,7 @@ function chonBe(i){
   moHop({ tieuDe:`Bạn ${esc(b.goi)}`, moTa:'Bố mẹ nhập <b>ngày và tháng sinh</b> của con (4 số)', hinh:(anhNhoCua(i) ? `<img class="anh-tron" style="width:84px;height:84px;border-width:4px" src="${esc(anhNhoCua(i))}" alt="">` : svgHoa(i)), nguoi:{loai:'be', i} });
 }
 function chonCo(id){
-  moHop({ tieuDe:`Chào ${esc(L.co[id].goi)}`, moTa:'Cô nhập mã trên tấm thiệp nhé', hinh:svgCo(72), nguoi:{loai:'co', id} });
+  moHop({ tieuDe:`Chào ${esc(L.co[id].goi)}`, moTa: L.co[id].vaoLop ? 'Cô nhập mã của các cô nhé' : 'Cô nhập mã trên tấm thiệp nhé', hinh:svgCo(72), nguoi:{loai:'co', id} });
 }
 
 /* ================= Lời chào ================= */
@@ -662,7 +663,7 @@ function dipHomNay(){
   const tet = soNgay(pd(L.lop.tet), HN);
   if (tet>=0 && tet<=3) return 'Chúc mừng năm mới 🧧';
   return ({'20/11':'Hôm nay là ngày Nhà giáo Việt Nam 💐','20/10':'Hôm nay là ngày Phụ nữ Việt Nam 🌷','8/3':'Hôm nay là ngày Quốc tế Phụ nữ 🌸',
-           '1/6':'Hôm nay là ngày Quốc tế Thiếu nhi 🎈','24/12':'Giáng sinh an lành 🎄','25/12':'Giáng sinh an lành 🎄','1/1':'Chúc mừng năm mới 🎉'})[k] || null;
+           '1/6':'Hôm nay là ngày Quốc tế Thiếu nhi 🎈','22/12':'Hôm nay là ngày Quân đội nhân dân Việt Nam 🎖️','24/12':'Giáng sinh an lành 🎄','25/12':'Giáng sinh an lành 🎄','1/1':'Chúc mừng năm mới 🎉'})[k] || null;
 }
 function manChao(){
   const m = document.createElement('div');
@@ -762,7 +763,7 @@ function trangLop(){
       <div class="sn-ds">${snThang.map(b=>{ const d=+b.sn.split('/')[0];
         return `<span class="${d===hn?'hom-nay':(d<hn?'qua':'')}">${d===hn?'🎉 ':''}${esc(b.goi)} <small>${b.sn}</small></span>`; }).join('')}</div></div>` : '';
   const snCuaToi = cacBeCuaToi().filter(i=>sinhNhatToi(L.be[i].sn).con===0).map(i=>L.be[i].goi);
-  const snToiHTML = snCuaToi.length ? `<div class="sinh-nhat-lon"><div class="banh">🎂</div><h2>Hôm nay là sinh nhật ${esc(snCuaToi.join(' và '))}!</h2><p>Cô Thảo, cô Thủy và cả lớp C4 chúc con tuổi mới thật khỏe, thật ngoan và luôn vui cười!</p></div>` : '';
+  const snToiHTML = snCuaToi.length ? `<div class="sinh-nhat-lon"><div class="banh">🎂</div><h2>Hôm nay là sinh nhật ${esc(snCuaToi.join(' và '))}!</h2><p>Các cô và cả lớp C4 chúc con tuổi mới thật khỏe, thật ngoan và luôn vui cười!</p></div>` : '';
   const luuTruHTML = soNgay(pd(L.lop.tongKet), HN) > 0 ? `<div class="the" style="text-align:center;background:#F1F8EA"><div style="font-size:36px">🎓</div><b class="tieu" style="font-size:20px">Năm học 2026–2027 đã khép lại</b><p class="nho-xam" style="margin:4px 0 0">Trang được giữ lại làm kỷ niệm của cô và các con.</p></div>` : '';
   return `${snToiHTML}${luuTruHTML}
     <div class="chao-lon chao-troi">
@@ -779,7 +780,7 @@ function trangLop(){
     <div style="margin-top:18px">
       <div class="tieu-de tieu" style="padding:0 4px">👧👦 Cả lớp mình</div><p class="nho-xam" style="margin:2px 4px 0">Chạm vào bạn nào để xem ảnh bạn ấy</p>
       <div class="cay"><div class="tan" id="cayLop">${veTan(banTrongLop)}</div>${svgGoc()}</div>
-      <div class="nguoi-lam-vuon"><span class="co-btn"><span class="ico">${svgCo()}</span>Cô Thảo</span><span class="co-btn"><span class="ico">${svgCo()}</span>Cô Thủy</span></div>
+      <div class="nguoi-lam-vuon">${Object.values(L.co).map(c=>`<span class="co-btn"><span class="ico">${svgCo()}</span>${esc(c.goi)}</span>`).join('')}</div>
     </div>`;
 }
 
@@ -835,6 +836,9 @@ function trangNamHoc(){
 function trangRieng(){
   if (NGUOI.loai==='co'){
     const c = L.co[NGUOI.id], ds = anhCuaCo();
+    if (c.vaoLop) return `
+      <div class="the chao-lon" style="text-align:center"><div style="width:80px;margin:0 auto">${svgCo(80)}</div><h2>Góc của ${esc(c.goi)}</h2><p class="nho-xam">${esc(c.ten)}</p></div>
+      <div class="the" style="text-align:center"><div style="font-size:40px">🌷</div><b class="tieu" style="font-size:22px">Chào mừng ${esc(c.goi.replace('Cô','cô'))} đến với lớp C4</b><p class="nho-xam" style="margin:4px 0 0">Cô về với lớp mình từ ngày ${esc(c.vaoLop)}. Mời cô xem mục Năm học để biết các con đã có những ngày vui thế nào nhé.</p></div>`;
     const tatCa = [...(L.keChuyen||[]).map(k=>({loi:k.loi, ai:'Bố mẹ bé '+k.be})), ...(L.loiChuc||[])];
     return `
       <div class="the chao-lon" style="text-align:center"><div style="width:80px;margin:0 auto">${svgCo(80)}</div><h2>Góc của ${esc(c.goi)}</h2><p class="nho-xam">${esc(c.ten)}</p></div>
@@ -846,7 +850,7 @@ function trangRieng(){
   return cacBeCuaToi().map(i=>{
     const b = L.be[i], sn = sinhNhatToi(b.sn), dd = anhDaiDienCua(i), ds = anhRiengCua(i);
     let snHTML;
-    if (sn.con===0) snHTML = `<div class="sinh-nhat-lon"><div class="banh">🎂</div><h2>Chúc mừng sinh nhật ${esc(b.goi)}!</h2><p>Cô Thảo, cô Thủy và cả lớp C4 chúc con tuổi mới thật khỏe, thật ngoan và luôn vui cười!</p></div>`;
+    if (sn.con===0) snHTML = `<div class="sinh-nhat-lon"><div class="banh">🎂</div><h2>Chúc mừng sinh nhật ${esc(b.goi)}!</h2><p>Các cô và cả lớp C4 chúc con tuổi mới thật khỏe, thật ngoan và luôn vui cười!</p></div>`;
     else if (sn.con<0) snHTML = `<div class="sinh-nhat-lon"><div class="banh">🎈</div><h2>Sinh nhật vui vẻ nhé ${esc(b.goi)}!</h2><p>Sinh nhật con vừa qua ${-sn.con} ngày. Cả lớp chúc con tuổi mới thật vui!</p></div>`;
     else snHTML = `<div class="the" style="text-align:center"><div style="font-size:40px">🎂</div><b class="tieu" style="font-size:22px">Còn ${sn.con} ngày nữa</b><div class="nho-xam">là đến sinh nhật ${esc(b.goi)} (${b.sn})</div></div>`;
     const cn = anhCuoiNamCua(i);
@@ -884,7 +888,7 @@ function trangRieng(){
 if (/Zalo/i.test(navigator.userAgent)) $('#bangZalo').classList.remove('an');
 document.querySelectorAll('.ico-co').forEach(e=>e.innerHTML=svgCo());
 document.querySelector('.goc-cong').outerHTML = svgGoc();
-$('#soBan').textContent = `${soBanDangHoc()} bạn nhỏ và 2 cô giáo`;
+$('#soBan').textContent = `${soBanDangHoc()} bạn nhỏ và ${Object.keys(L.co).length} cô giáo`;
 veCayCong();
 $('#luoiCong').onclick = e=>{ const h=e.target.closest('.hoa'); if(h) chonBe(+h.dataset.i); };
 document.querySelectorAll('#cong .co-btn').forEach(b=> b.onclick = ()=>chonCo(b.dataset.co));

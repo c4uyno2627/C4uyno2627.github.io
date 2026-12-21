@@ -23,6 +23,11 @@ window.DU_LIEU = {
   "thuy": {
    "goi": "Cô Thủy",
    "ten": "Nguyễn Phương Thủy"
+  },
+  "hien": {
+   "goi": "Cô Hiện",
+   "ten": "Đinh Thị Hiện",
+   "vaoLop": "14/12/2026"
   }
  },
  "sinhDoi": [
@@ -460,6 +465,56 @@ Chúc hai cô luôn mạnh khỏe, bình an và mãi vui với nghề.`,
    "anh": [],
    "tenAnh": "dau-thang-12",
    "ghiChu": "Tô màu, làm vở, dán giấy màu, tập đi theo đường hẹp và chơi ngoài sân"
+  },
+  {
+   "ten": "Chào đón cô Hiện",
+   "ngay": "14/12/2026",
+   "ico": "👩‍🏫",
+   "anh": [],
+   "tenAnh": "chao-don-co-hien",
+   "ghiChu": "Lớp mình có thêm cô Đinh Thị Hiện, cùng cô Thảo và cô Thủy chăm sóc các con mỗi ngày"
+  },
+  {
+   "ten": "Sinh nhật Diệu Nhi và Tuệ Nhi",
+   "ngay": "14/12/2026",
+   "ico": "🎂",
+   "anh": [],
+   "tenAnh": "sinh-nhat-thang-12",
+   "ghiChu": "Hai chị em song sinh đội mũ, thổi nến cùng các cô và cả lớp"
+  },
+  {
+   "ten": "Giờ học Tiếng Anh đầu tiên",
+   "ngay": "15/12/2026",
+   "ico": "🔤",
+   "anh": [],
+   "tenAnh": "gio-hoc-tieng-anh",
+   "ghiChu": "Buổi đầu làm quen Tiếng Anh, bạn nào cũng tích cực và hào hứng"
+  },
+  {
+   "ten": "80 năm Ngày Toàn quốc kháng chiến",
+   "ngay": "16/12/2026",
+   "ico": "🇻🇳",
+   "anh": [],
+   "tenAnh": "toan-quoc-khang-chien",
+   "video": "video/16-12.mp4",
+   "poster": "video/16-12.jpg",
+   "ghiChu": "Các con nghe cô kể chuyện, cầm cờ chui vòng vượt chướng ngại, tô màu và cùng múa hát"
+  },
+  {
+   "ten": "Giờ vận động",
+   "ngay": "16/12/2026",
+   "ico": "🤸",
+   "anh": [],
+   "tenAnh": "gio-van-dong",
+   "ghiChu": "Vươn vai, cúi gập, xoạc chân, cả lớp tập theo thầy"
+  },
+  {
+   "ten": "Hành trình chiến sĩ nhí",
+   "ngay": "18/12/2026",
+   "ico": "🎖️",
+   "anh": [],
+   "tenAnh": "hanh-trinh-chien-si-nhi",
+   "ghiChu": "Mặc áo bộ đội, các con tập bắn, bò qua hàng lá, đẩy xe thồ, qua cầu, vượt suối rồi quây quần bên bếp"
   },
   {
    "ten": "Tết Nguyên đán",
