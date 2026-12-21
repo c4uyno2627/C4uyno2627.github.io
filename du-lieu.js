@@ -498,7 +498,7 @@ Chúc hai cô luôn mạnh khỏe, bình an và mãi vui với nghề.`,
    "tenAnh": "toan-quoc-khang-chien",
    "video": "video/16-12.mp4",
    "poster": "video/16-12.jpg",
-   "ghiChu": "Các con nghe cô kể chuyện, cầm cờ chui vòng vượt chướng ngại, tô màu và cùng múa hát"
+   "ghiChu": "Hoạt động ở lớp hướng tới ngày kỷ niệm 19/12. Các con nghe cô kể chuyện, cầm cờ chui vòng vượt chướng ngại, tô màu và cùng múa hát"
   },
   {
    "ten": "Giờ vận động",
@@ -514,7 +514,7 @@ Chúc hai cô luôn mạnh khỏe, bình an và mãi vui với nghề.`,
    "ico": "🎖️",
    "anh": [],
    "tenAnh": "hanh-trinh-chien-si-nhi",
-   "ghiChu": "Mặc áo bộ đội, các con tập bắn, bò qua hàng lá, đẩy xe thồ, qua cầu, vượt suối rồi quây quần bên bếp"
+   "ghiChu": "Chào mừng Ngày thành lập Quân đội nhân dân Việt Nam 22/12. Mặc áo bộ đội, các con tập bắn, bò qua hàng lá, đẩy xe thồ, qua cầu, vượt suối rồi quây quần bên bếp"
   },
   {
    "ten": "Tết Nguyên đán",
