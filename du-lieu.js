@@ -517,6 +517,42 @@ Chúc hai cô luôn mạnh khỏe, bình an và mãi vui với nghề.`,
    "ghiChu": "Chào mừng Ngày thành lập Quân đội nhân dân Việt Nam 22/12. Mặc áo bộ đội, các con tập bắn, bò qua hàng lá, đẩy xe thồ, qua cầu, vượt suối rồi quây quần bên bếp"
   },
   {
+   "ten": "Giờ học Tiếng Anh",
+   "ngay": "22/12/2026",
+   "ico": "🗣️",
+   "anh": [],
+   "tenAnh": "tieng-anh-22-12",
+   "video": "video/22-12.mp4",
+   "poster": "video/22-12.jpg",
+   "ghiChu": "Các con trò chuyện cùng cô và bạn thú bông, tập nói vào micro rồi chơi trò chơi với thẻ chữ"
+  },
+  {
+   "ten": "Một tuần vui ở lớp mình",
+   "ngay": "25/12/2026",
+   "ico": "🎨",
+   "anh": [],
+   "tenAnh": "tuan-cuoi-thang-12",
+   "video": "video/25-12.mp4",
+   "poster": "video/25-12.jpg",
+   "ghiChu": "In vân tay tạo hình con chim, chui vòng, ném bóng vào rổ, học Tiếng Anh và tập vận động cùng thầy"
+  },
+  {
+   "ten": "Ông già Noel đến lớp",
+   "ngay": "25/12/2026",
+   "ico": "🎅",
+   "anh": [],
+   "tenAnh": "giang-sinh",
+   "ghiChu": "Ông già Noel đến tận lớp, bế các bạn nhỏ và xách giỏ đi một vòng chào từng bạn"
+  },
+  {
+   "ten": "Chơi cùng cả lớp",
+   "ngay": "26/12/2026",
+   "ico": "🎈",
+   "anh": [],
+   "tenAnh": "tro-choi-26-12",
+   "ghiChu": "Cả lớp chia hàng chuyền bóng, rồi ngồi nối đuôi nhau thành những chiếc thuyền"
+  },
+  {
    "ten": "Tết Nguyên đán",
    "ngay": "06/02/2027",
    "ico": "🧧",
