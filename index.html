@@ -190,9 +190,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--la-dam);outline
 .khoa-thu{text-align:center}
 .khoa-thu .o-khoa{font-size:40px}
 /* Xem ảnh */
-.xem-anh{position:fixed;inset:0;z-index:80;background:rgba(20,15,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:hien .2s}
-.xem-anh img{max-width:100%;max-height:78vh;object-fit:contain}
-.xem-anh .chu{color:#fff;font-size:15px;margin-top:10px;padding:0 16px;text-align:center;min-height:22px}
+.xem-anh{position:fixed;inset:0;z-index:80;background:rgba(20,15,10,.94);overflow:hidden;animation:hien .2s;overscroll-behavior:contain}
+.xem-anh .san{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.xem-anh .o{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform;padding:calc(56px + env(safe-area-inset-top)) 0 calc(76px + env(safe-area-inset-bottom))}
+.xem-anh .o img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-drag:none;transition:opacity .15s}
+.xem-anh .o.cho img{opacity:0}
+.xem-anh .o.cho::before{content:"";position:absolute;width:30px;height:30px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:xoay .8s linear infinite}
+.xem-anh .o.hong img{display:none}.xem-anh .o.hong::before{content:"Chưa tải được ảnh";color:#ddd;font-size:15px}
+.xem-anh .duoi{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+.xem-anh .chu{color:#fff;font-size:15px;padding:0 16px;text-align:center;min-height:22px}
 .xem-anh .dk{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;width:52px;height:72px}
 .xem-anh .trai{left:0}.xem-anh .phai{right:0}
 .xem-anh .dong{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;color:#fff;font-size:30px;width:44px;height:44px}
@@ -348,7 +354,7 @@ function svgHoa(i){
   for(let k=0;k<soCanh;k++) canh += `<ellipse cx="32" cy="17" rx="${soCanh>6?7:9}" ry="14" fill="${mau}" transform="rotate(${360/soCanh*k} 32 32)"/>`;
   return `<svg viewBox="0 0 64 64" aria-hidden="true">${canh}<circle cx="32" cy="32" r="9" fill="#FFE08A" stroke="#F2B544" stroke-width="2"/><circle cx="29" cy="30" r="1.6" fill="#7A5134"/><circle cx="35" cy="30" r="1.6" fill="#7A5134"/><path d="M28.5 34.5q3.5 3 7 0" stroke="#7A5134" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
 }
-const theAnh = (a, lop='anh-that', them='') => `<img class="${lop}" src="${esc(a.tep)}" alt="${esc(a.chu)}" loading="lazy" onerror="this.classList.add('hong')" ${them}>`;
+const theAnh = (a, lop='anh-that', them='') => `<img class="${lop}" src="${esc(a.tep)}" alt="${esc(a.chu)}" loading="lazy" decoding="async" onerror="this.classList.add('hong')" ${them}>`;
 function homNay(){
   const q = new URLSearchParams(location.search).get('ngay'), t = new Date();
   if (q){ const d = new Date(q+'T00:00:00'); if(!isNaN(d)){ d.setHours(t.getHours(), t.getMinutes()); return d; } }
@@ -688,21 +694,112 @@ function phaoGiay(n=70){
 }
 
 /* ================= Xem ảnh lớn ================= */
+// Ảnh đi theo ngón tay, tải trước ảnh hai bên, chụm hoặc chạm đúp để phóng to, vuốt xuống để đóng
 function xemAnh(ds, vt){
-  const v = document.createElement('div'); v.className='xem-anh';
-  v.innerHTML = `<button class="dong" aria-label="Đóng">✕</button><img alt=""><div class="chu"></div><div class="dem"></div>
-    ${ds.length>1?'<button class="dk trai" aria-label="Ảnh trước">‹</button><button class="dk phai" aria-label="Ảnh sau">›</button>':''}`;
+  const N = ds.length, KHE = 16, v = document.createElement('div'); v.className='xem-anh';
+  v.innerHTML = `<div class="san">${'<div class="o"><img alt="" draggable="false" decoding="async"></div>'.repeat(3)}</div>
+    <div class="duoi"><div class="chu"></div><div class="dem"></div></div><button class="dong" aria-label="Đóng">✕</button>
+    ${N>1?'<button class="dk trai" aria-label="Ảnh trước">‹</button><button class="dk phai" aria-label="Ảnh sau">›</button>':''}`;
   themLop(v);
-  const img = v.querySelector('img');
-  const hien = ()=>{ img.src = ds[vt].tep;
-    v.querySelector('.chu').textContent = ds[vt].chu||''; v.querySelector('.dem').textContent = ds.length>1?`${vt+1} / ${ds.length}`:''; };
-  const di = d=>{ vt=(vt+d+ds.length)%ds.length; hien(); };
-  hien();
-  v.querySelector('.dong').onclick = ()=>dongLop(v);
-  if (ds.length>1){ v.querySelector('.trai').onclick=()=>di(-1); v.querySelector('.phai').onclick=()=>di(1); }
-  let x0=null; v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-  v.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50 && ds.length>1) di(dx<0?1:-1); x0=null; });
-  v.addEventListener('click', e=>{ if(e.target===v) dongLop(v); });
+  const san = v.querySelector('.san'), o = [...v.querySelectorAll('.o')], duoi = v.querySelector('.duoi');
+  const nhanh = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let daDong = false; const dong = ()=>{ if (daDong) return; daDong = true; dongLop(v); };
+  const mod = (n,m)=>((n%m)+m)%m, kep = (x,a,b)=>Math.min(b,Math.max(a,x));
+  let x = vt, dich = vt, y = 0, rong = san.clientWidth, chay = 0, khung = 0, nay = null;   // x: vị trí đang xem (số lẻ khi đang vuốt)
+  let z = 1, zx = 0, zy = 0;                                                               // phóng to và dời ảnh
+  const truoc = new Map();
+  const taiTruoc = n=>{ const t = ds[mod(n,N)].tep; if (!truoc.has(t)){ const i = new Image(); i.decoding='async'; i.src=t; truoc.set(t,i); } };
+  const ve = ()=>{
+    khung = 0;
+    const g = Math.round(x);
+    for (let n=g-1; n<=g+1; n++){
+      const e = o[mod(n,3)], co = N>1 || n===vt;
+      if (e._n!==n){ e._n = n; const im = e.firstChild, t = co ? ds[mod(n,N)].tep : '';
+        if (e._t!==t){ e._t = t; e.classList.remove('hong'); e.classList.add('cho'); if (t) im.src = t; else im.removeAttribute('src'); } }
+      e.style.transform = `translate3d(${(n-x)*(rong+KHE)}px,${n===g?y:0}px,0)`;
+      e.firstChild.style.transform = n===g && (z!==1||zx||zy) ? `translate3d(${zx}px,${zy}px,0) scale(${z})` : '';
+    }
+    v.style.backgroundColor = `rgba(20,15,10,${.94*(1-Math.min(.7,Math.abs(y)/500))})`;
+    if (g!==nay){ nay = g; const a = ds[mod(g,N)];
+      v.querySelector('.chu').textContent = a.chu||''; v.querySelector('.dem').textContent = N>1?`${mod(g,N)+1} / ${N}`:'';
+      if (N>1) [1,-1,2].forEach(d=>taiTruoc(g+d)); }
+  };
+  const yeuCau = ()=>{ if (!khung) khung = requestAnimationFrame(ve); };
+  const dung = ()=>{ cancelAnimationFrame(chay); chay = 0; };
+  // Chạy êm về đích, chạm vào giữa chừng là dừng lại được ngay
+  const chayToi = (d, ms=300)=>{
+    dung(); const tu = {x, y, z, zx, zy}, t0 = performance.now(); if (nhanh) ms = 1;
+    const buoc = t=>{ const k = kep((t-t0)/ms,0,1), e = 1-Math.pow(1-k,3);
+      const g = m => m in d ? tu[m]+(d[m]-tu[m])*e : tu[m];
+      x=g('x'); y=g('y'); z=g('z'); zx=g('zx'); zy=g('zy'); ve();
+      chay = k<1 ? requestAnimationFrame(buoc) : 0; };
+    chay = requestAnimationFrame(buoc);
+  };
+  const di = d=>{ if (N<2) return; dich = Math.round(dich)+d; z=1; zx=zy=0; chayToi({x:dich,y:0}); };
+  const gioiHan = zz=>{ const im = o[mod(Math.round(x),3)].firstChild;
+    return [Math.max(0,(im.offsetWidth*zz-rong)/2), Math.max(0,(im.offsetHeight*zz-san.clientHeight)/2)]; };
+  const thuVe = ()=>{ if (z<=1.05) return chayToi({z:1,zx:0,zy:0,y:0,x:dich},220);
+    const zz = Math.min(z,4), [mx,my] = gioiHan(zz); chayToi({z:zz,zx:kep(zx*zz/z,-mx,mx),zy:kep(zy*zz/z,-my,my)},220); };
+  const tam = (px,py)=>{ const r = san.getBoundingClientRect(); return [px-r.left-r.width/2, py-r.top-r.height/2]; };
+
+  o.forEach(e=>{ const im = e.firstChild; im.onload = ()=>e.classList.remove('cho'); im.onerror = ()=>{ if (e._t){ e.classList.remove('cho'); e.classList.add('hong'); } }; });
+  const ngon = new Map(); let kieu = '', bd = null, vet = [], chamTruoc = null, daChum = false;
+  const batDau = ()=>{ const p = [...ngon.values()];
+    if (p.length===2){ kieu='chum'; daChum = true; const [cx,cy] = tam((p[0].x+p[1].x)/2,(p[0].y+p[1].y)/2);
+      y = 0; x = dich; bd = {kc:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)||1, z, ax:(cx-zx)/z, ay:(cy-zy)/z}; }
+    else { kieu = ''; bd = {px:p[0].x, py:p[0].y, x, y, zx, zy}; } };
+  san.addEventListener('pointerdown', e=>{
+    if (e.pointerType==='mouse' && e.button) return;
+    if (ngon.size>=2) return;
+    dung(); try{ san.setPointerCapture(e.pointerId); }catch(_){}
+    if (!ngon.size){ daChum = false; vet = []; rong = san.clientWidth; }
+    ngon.set(e.pointerId, {x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, t0:e.timeStamp, nen:e.target.tagName!=='IMG'});
+    batDau();
+  });
+  san.addEventListener('pointermove', e=>{
+    const p = ngon.get(e.pointerId); if (!p) return;
+    p.x = e.clientX; p.y = e.clientY;
+    if (kieu==='chum'){ const q = [...ngon.values()]; if (q.length<2) return;
+      const [cx,cy] = tam((q[0].x+q[1].x)/2,(q[0].y+q[1].y)/2);
+      z = kep(bd.z*Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y)/bd.kc,.7,5); zx = cx-bd.ax*z; zy = cy-bd.ay*z; return yeuCau(); }
+    const dx = p.x-bd.px, dy = p.y-bd.py;
+    if (!kieu){ if ((daChum && z<=1) || Math.hypot(dx,dy)<6) return;
+      kieu = z>1 ? 'doi' : Math.abs(dx)>=Math.abs(dy) ? (N>1?'ngang':'khong') : 'doc'; bd.px = p.x; bd.py = p.y; return; }
+    if (kieu==='ngang') x = bd.x-kep(dx/(rong+KHE),-1,1);
+    else if (kieu==='doc') y = bd.y+dy;
+    else if (kieu==='doi'){ const [mx,my] = gioiHan(z); zx = kep(bd.zx+dx,-mx,mx); zy = kep(bd.zy+dy,-my,my); }
+    vet.push([e.timeStamp,p.x,p.y]); while (vet.length>2 && e.timeStamp-vet[0][0]>90) vet.shift();
+    yeuCau();
+  });
+  const nha = e=>{
+    const p = ngon.get(e.pointerId); if (!p) return; ngon.delete(e.pointerId);
+    if (ngon.size){ batDau(); return; }
+    const dau = vet[0], cuoi = vet[vet.length-1], dt = dau ? cuoi[0]-dau[0] : 0, moi = dau && e.timeStamp-cuoi[0]<80 && dt>0;
+    const tx = moi ? (cuoi[1]-dau[1])/dt : 0, ty = moi ? (cuoi[2]-dau[2])/dt : 0, k = kieu, huy = e.type==='pointercancel'; kieu = '';
+    if (k==='ngang'){ const goc = Math.round(bd.x);
+      if (!huy) dich = Math.abs(tx)>.3 ? goc-Math.sign(tx) : Math.round(x-(goc-x)*.6);
+      dich = kep(dich,goc-1,goc+1);
+      return chayToi({x:dich,y:0}, kep(Math.abs(dich-x)*rong/Math.max(Math.abs(tx),1.2),180,340)); }
+    if (k==='doc'){ if (!huy && (y>110 || (y>30 && ty>.5))) return dong(); return chayToi({y:0,x:dich},220); }
+    if (daChum || k==='doi') return thuVe();
+    if (z===1) chayToi({x:dich,y:0},200); else thuVe();
+    if (huy || e.timeStamp-p.t0>350 || Math.hypot(p.x-p.x0,p.y-p.y0)>10) return;
+    if (chamTruoc && e.timeStamp-chamTruoc.t<300 && Math.hypot(p.x-chamTruoc.x,p.y-chamTruoc.y)<40){
+      chamTruoc = null;
+      if (z>1) return chayToi({z:1,zx:0,zy:0},240);
+      const [cx,cy] = tam(p.x,p.y), [mx,my] = gioiHan(2.5);
+      return chayToi({z:2.5,zx:kep(-cx*1.5,-mx,mx),zy:kep(-cy*1.5,-my,my)},240); }
+    if (p.nen && z===1) return dong();
+    chamTruoc = {t:e.timeStamp, x:p.x, y:p.y};
+  };
+  san.addEventListener('pointerup', nha); san.addEventListener('pointercancel', nha);
+  v.querySelector('.dong').onclick = ()=>dong();
+  if (N>1){ v.querySelector('.trai').onclick=()=>di(-1); v.querySelector('.phai').onclick=()=>di(1); }
+  const phim = e=>{ if (!v.isConnected) return removeEventListener('keydown',phim);
+    if (e.key==='ArrowRight') di(1); else if (e.key==='ArrowLeft') di(-1); else if (e.key==='Escape') dong(); };
+  const xoay = ()=>{ if (!v.isConnected) return removeEventListener('resize',xoay); rong = san.clientWidth; z=1; zx=zy=0; yeuCau(); };
+  addEventListener('keydown',phim); addEventListener('resize',xoay);
+  ve();
 }
 const ALBUM = [];
 function album(ds, toiDa=9){
